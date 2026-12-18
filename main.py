@@ -1,3 +1,4 @@
+from llm import ask_llm
 from fastapi import FastAPI
 from pydantic import BaseModel, Field, field_validator
 
@@ -26,4 +27,5 @@ def health():
 
 @app.post("/chat")
 def chat(req: ChatRequest):
-    return {"answer": f"收到: {req.message}"}
+    answer = ask_llm(req.message)
+    return {"answer": answer}
